@@ -2,7 +2,7 @@
 
 [Implementation map](README.md) · [Roadmap contract](../roadmap/provenance.md)
 
-Trashpanda now has an offline-first provenance contract. It records mechanisms
+Front Range now has an offline-first provenance contract. It records mechanisms
 and observed facts; it does not decide whether a dataset is legal, safe, or
 approved. Adopters supply policy, trusted issuers, keys, required evidence, and
 disclosure rules.

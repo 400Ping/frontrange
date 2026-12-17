@@ -17,27 +17,46 @@
  *  under the License.
 */
 
-// Hosting and repository identity do not change when previewing a name.
 export const deployment = {
   url: 'https://frontrange.apache.org',
   baseUrl: '/',
   repository: 'https://github.com/apache/frontrange',
 };
-export const brands = {
-  trashpanda: {name: 'Trashpanda', primary: '#087568', dark: '#51daca'},
-  frontrange: {name: 'Front Range', primary: '#315d91', dark: '#90c6ff'},
+
+export const brand = {
+  name: 'Front Range',
+  // Full name for first mentions and the trademark notice.
+  fullName: 'Apache Front Range',
+  primary: '#315d91',
+  dark: '#90c6ff',
+  logo: `${deployment.baseUrl}img/frontrange/logo.svg`,
+  hero: `${deployment.baseUrl}img/frontrange/hero.svg`,
 };
-export type BrandId = keyof typeof brands;
-export const defaultBrand: BrandId = 'frontrange';
-export const enableBrandSwitcher = true;
+
+export const lists = {
+  dev: 'dev@rai.apache.org',
+  devArchive: 'https://lists.apache.org/list.html?dev@rai.apache.org',
+};
+
+// Links every ASF project site must carry (checked by whimsy.apache.org/site).
+export const asfLinks = [
+  {label: 'The Apache Software Foundation', href: 'https://www.apache.org/'},
+  {label: 'License', href: 'https://www.apache.org/licenses/'},
+  {label: 'Events', href: 'https://www.apache.org/events/current-event.html'},
+  {label: 'Security', href: 'https://www.apache.org/security/'},
+  {label: 'Sponsorship', href: 'https://www.apache.org/foundation/sponsorship.html'},
+  {label: 'Thanks', href: 'https://www.apache.org/foundation/thanks.html'},
+  {label: 'Privacy', href: 'https://privacy.apache.org/policies/privacy-policy-public.html'},
+];
+
+export const legalNotice =
+  `Copyright © ${new Date().getFullYear()} The Apache Software Foundation, ` +
+  'licensed under the Apache License, Version 2.0. ' +
+  `${brand.fullName}, Apache, and the Apache feather logo are trademarks of ` +
+  'The Apache Software Foundation. All other marks mentioned may be trademarks ' +
+  'or registered trademarks of their respective owners.';
 
 export const organization = {
+  // Optional status banner, e.g. for release announcements.
   announcement: '',
-  legalNotice: '',
-  links: [] as {label: string; href: string}[],
 };
-
-export function brandFor(id: BrandId) {
-  const path = `${deployment.baseUrl}img/${id}`;
-  return {...brands[id], id, logo: `${path}/logo.svg`, hero: `${path}/hero.svg`};
-}

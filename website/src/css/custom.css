@@ -10,18 +10,3 @@
   --ifm-navbar-shadow: 0 1px var(--ifm-color-emphasis-200);
 }
 [data-theme='dark'] { --ifm-color-primary: var(--brand-dark); }
-.brand-select {
-  padding: .4rem;
-  margin-right: .8rem;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: .45rem;
-  background: var(--ifm-background-surface-color);
-  color: var(--ifm-font-color-base);
-  font: inherit;
-  font-size: .85rem;
-  cursor: pointer;
-}
-@media (max-width: 620px) {
-  .navbar__brand:has(+ .brand-select) .navbar__title { display: none; }
-  .navbar__brand { margin-right: .25rem; }
-}

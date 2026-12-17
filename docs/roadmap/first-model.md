@@ -6,7 +6,7 @@
 
 The initial milestone is a local JSONL → scratch-trained ~300M base model → native
 Hugging Face export workflow, using one A100 80 GB. It is a foundation for the
-organization-facing product, not the complete Trashpanda vision.
+organization-facing product, not the complete Front Range vision.
 
 ## Existing foundation
 

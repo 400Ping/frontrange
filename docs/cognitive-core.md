@@ -1,6 +1,6 @@
 # Cognitive core (`--model qwen3 --recipe cognitive-core`)
 
-Trashpanda includes an explicit **`qwen3`** architecture adapter (`Qwen3ForCausalLM`) and a deep-and-thin **`cognitive-core`** recipe designed for experimenting with compact, reasoning-focused language models trained on organization-approved data.
+Front Range includes an explicit **`qwen3`** architecture adapter (`Qwen3ForCausalLM`) and a deep-and-thin **`cognitive-core`** recipe designed for experimenting with compact, reasoning-focused language models trained on organization-approved data.
 
 ## What is a cognitive core?
 
@@ -11,13 +11,13 @@ The **cognitive core** hypothesis—popularized by Andrej Karpathy—argues that
 
 A cognitive core intentionally trades away encyclopedic memorization to concentrate a small parameter budget on **reasoning capacity**, relying on external tools, retrieval, code execution, and memory layers whenever factual lookup is needed.
 
-In Trashpanda, this pairs naturally with **accountable data provenance**: instead of scraping an uninspected web corpus to memorize general trivia, an organization can curate a smaller, approved, reasoning-dense corpus (code, mathematics, formal logic, structured problem-solving, domain procedures) and retain full lineage from source records through exported Hugging Face weights.
+In Front Range, this pairs naturally with **accountable data provenance**: instead of scraping an uninspected web corpus to memorize general trivia, an organization can curate a smaller, approved, reasoning-dense corpus (code, mathematics, formal logic, structured problem-solving, domain procedures) and retain full lineage from source records through exported Hugging Face weights.
 
 ## Why this recipe is shaped the way it is
 
 Research on sub-billion language models (such as MobileLLM and SmolLM) shows that **deep-and-thin** transformers outperform wide-and-shallow ones at the same parameter count, because deeper stacks allow more sequential computation steps per token.
 
-Trashpanda's `cognitive-core` recipe applies those principles within the repository's existing tokenizer, `uint16` shard format, and native Hugging Face export contracts:
+Front Range's `cognitive-core` recipe applies those principles within the repository's existing tokenizer, `uint16` shard format, and native Hugging Face export contracts:
 
 | Setting | Value | Rationale |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Trashpanda's `cognitive-core` recipe applies those principles within the reposit
 | MLP (`intermediate_size`) | `1536` | 3× hidden SwiGLU feed-forward blocks |
 | Attention heads / KV heads | `8` / `2` (4:1 GQA, `head_dim=64`) | Keeps KV-cache memory small during longer reasoning traces |
 | Context length | `2048` | Room for multi-step scratchpads, code snippets, or tool outputs |
-| Vocabulary & embeddings | `32,000` (pinned Mistral tokenizer), `tie_embeddings=True` | Reuses Trashpanda's existing `uint16` shard format and tokenizer provenance hashes while avoiding a separate 16.4M-parameter LM head |
+| Vocabulary & embeddings | `32,000` (pinned Mistral tokenizer), `tie_embeddings=True` | Reuses Front Range's existing `uint16` shard format and tokenizer provenance hashes while avoiding a separate 16.4M-parameter LM head |
 | Parameters | `88,763,904` (`qwen3`) / `88,760,832` (`llama`) | Compact single-GPU footprint (~88.8M parameters) |
 | Training defaults | `bf16`, `cuda`, `batch_size=64`, `microbatch_size=4`, `token_budget=2_000_000_000`, `lr=3e-4` | ~22.5 tokens/parameter baseline; override `--microbatch-size` or `--tokens` as hardware permits |
 
@@ -78,9 +78,9 @@ be prepared again from the same raw collection.
 
 ## Boundaries and current status
 
-- **Scratch initialization only:** Selecting `--model qwen3 --recipe cognitive-core` constructs a randomly initialized `Qwen3ForCausalLM`. Trashpanda does not ship pretrained Qwen3 weights or download remote code.
+- **Scratch initialization only:** Selecting `--model qwen3 --recipe cognitive-core` constructs a randomly initialized `Qwen3ForCausalLM`. Front Range does not ship pretrained Qwen3 weights or download remote code.
 - **No quality claims without evaluation:** Architecture and recipe shape are only half of a cognitive core; actual reasoning performance depends on the approved training corpus, token budget, and downstream evaluation (see [Benchmarking](bench.md)).
-- **Tokenizer note:** The recipe uses Trashpanda's pinned 32k Mistral tokenizer so it works with existing `uint16` shards and provenance checks. Adopting Qwen3's native ~151k vocabulary would require a documented shard-dtype change (`uint32`) and separate tokenizer rights/hash pinning.
+- **Tokenizer note:** The recipe uses Front Range's pinned 32k Mistral tokenizer so it works with existing `uint16` shards and provenance checks. Adopting Qwen3's native ~151k vocabulary would require a documented shard-dtype change (`uint32`) and separate tokenizer rights/hash pinning.
 
 ## Separate experimental latent-core recipe
 

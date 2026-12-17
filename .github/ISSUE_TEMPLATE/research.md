@@ -4,7 +4,7 @@ about: Track an agreed investigation, not a speculative idea or compute authoriz
 title: ''
 ---
 
-<!-- Read CONTRIBUTING.md. For exploratory ideas start at https://github.com/AtA-Systems/trashpanda/discussions/85 -->
+<!-- Read CONTRIBUTING.md. For exploratory ideas, start a thread on dev@rai.apache.org. -->
 
 ## Question and context
 

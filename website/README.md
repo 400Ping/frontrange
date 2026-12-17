@@ -25,19 +25,16 @@ is needed. Restart after changing configuration.
 
 ## Identity
 
-In `site.ts`, set `defaultBrand` to `trashpanda` or `frontrange`. It determines
-the static HTML and sharing title. Set `enableBrandSwitcher` to `false` to hide
-the selector and ignore saved browser preferences. The selector changes display
-branding, never technical docs, commands or repository URLs.
+`site.ts` holds the brand (name, colors, logo and hero art), the ASF links and
+legal notice the footer must carry, and an optional announcement banner. The
+logo and hero art live in `static/img/frontrange/`: replace `logo.svg` (square,
+also used for the favicon) and `hero.svg` (4:3) without renaming them, and
+include provenance for any replacement art.
 
-Each key in `brands` has its own `static/img/<key>/` directory. Replace `logo.svg`
-(square, also used for the favicon) and `hero.svg` (4:3) without renaming them.
-Use transparent artwork without lettering; check both themes and mobile widths.
-The initial geometric SVGs were created for this project under the repository
-license. Include provenance and any required notices with replacement art.
-
-Use `organization` for approved status announcements, legal text and footer
-links. No foundation affiliation is implied by the brand preview.
+The footer and the "Apache" menu carry the links every ASF project site needs
+(Foundation, License, Events, Security, Sponsorship, Thanks, Privacy) and the
+trademark notice. Keep them when changing the layout; whimsy.apache.org/site
+checks for them.
 
 ## Publishing
 

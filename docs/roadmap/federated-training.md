@@ -55,7 +55,7 @@ clients, poisoning, and membership/reconstruction attacks are in scope.
 Assess secure aggregation, update clipping, differential privacy and privacy-budget
 accounting, authentication, access control, and transport protection against that
 threat model. These mechanisms have different guarantees and utility costs; none
-is currently implemented or promised by Trashpanda. An experiment without approved
+is currently implemented or promised by Front Range. An experiment without approved
 protections must not accept real proprietary data or claim that those data cannot leak.
 
 Provenance must support explicit partial disclosure: a participant's attestation

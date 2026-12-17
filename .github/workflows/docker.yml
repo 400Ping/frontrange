@@ -40,7 +40,7 @@ jobs:
           - flavor: modern
             cuda: cu130
     env:
-      IMAGE: ghcr.io/${{ github.repository_owner }}/trashpanda
+      IMAGE: ghcr.io/apache/frontrange
     steps:
       - uses: actions/checkout@v4
 

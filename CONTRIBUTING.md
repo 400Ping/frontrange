@@ -1,28 +1,26 @@
-# Contributing to Trashpanda
+# Contributing to Front Range
 
-Start with the [project overview](README.md), [technical documentation](docs/README.md)
-and [research workflow](https://github.com/AtA-Systems/trashpanda/wiki/Research-Workflow).
-A bug fix does not require a research proposal. A new experiment should start
-with a question, not a training run.
+Start with the [project overview](README.md) and [technical documentation](docs/README.md).
+A bug fix does not require a proposal. A new experiment should start with a
+question, not a training run.
+
+Front Range is developed at the Apache Software Foundation. Decisions are made
+in public on the mailing list, and contributions are accepted under the
+[Apache License 2.0](LICENSE). Substantial contributions need an
+[Individual Contributor License Agreement](https://www.apache.org/licenses/contributor-agreements.html).
 
 ## Where work belongs
 
 | Need | Place |
 |---|---|
-| Find earlier reasoning, deferred ideas or current priorities | [Wiki](https://github.com/AtA-Systems/trashpanda/wiki): programme hypotheses, journals, question registers and research roadmaps |
-| Challenge a claim, share a paper, propose a test or describe a use case | [Discussions](https://github.com/AtA-Systems/trashpanda/discussions/85) |
-| Track agreed work and completion criteria | [Issues](https://github.com/AtA-Systems/trashpanda/issues) and milestones |
+| Propose a design, challenge a claim, share a paper or describe a use case | [dev@rai.apache.org](https://lists.apache.org/list.html?dev@rai.apache.org) (subscribe: dev-subscribe@rai.apache.org) |
+| Track agreed work and bugs | [Issues](https://github.com/apache/frontrange/issues) |
 | Explain the implementation and planned engineering | [Technical docs](docs/README.md) and [software roadmap](docs/roadmap/README.md) |
-| Preserve methods, code, tests and measurements | [Trashpanda Research](https://github.com/AtA-Systems/trashpanda-research): versioned protocols, experimental code, reproducibility tests and measurements |
+| Report a security vulnerability | Privately, following the [ASF security process](https://www.apache.org/security/); not in a public issue |
+| Find earlier reasoning and research history | The [Trashpanda wiki](https://github.com/AtA-Systems/trashpanda/wiki) and [Trashpanda Research](https://github.com/AtA-Systems/trashpanda-research) |
 
-Open software PRs here and experimental PRs in `trashpanda-research`. Research pins the software revision it uses; the software must never require a research checkout. Keep Discussions, issues and milestones here, using fully qualified references such as `AtA-Systems/trashpanda#81` in the research repository.
-
-The Wiki is a separate Git repository. A normal checkout does not include it
-or the Discussion threads. To read its history offline:
-
-```sh
-git clone https://github.com/AtA-Systems/trashpanda.wiki.git
-```
+Open software PRs here. The software must never require a checkout of a
+research repository.
 
 ## Website
 
@@ -44,10 +42,11 @@ actually completed. Delete merged topic branches, not shared integration branche
 
 ## Research changes
 
-1. **Find the question.** Read the relevant hypothesis, journal and roadmap.
+1. **Find the question.** Read the relevant hypothesis, journal and roadmap,
+   including the history in the Trashpanda wiki.
    Search deferred and previously rejected alternatives, not just open issues.
    What did earlier work establish? What would this investigation add?
-2. **Discuss the design.** Link the question ID, alternatives and observations
+2. **Discuss the design** on dev@rai.apache.org. Link the question ID, alternatives and observations
    that would distinguish them. Use the [research issue template](.github/ISSUE_TEMPLATE/research.md)
    when there is actionable work. A proposal does not authorize compute.
 3. **Before execution**, agree on scope, data rights, budget and stopping rules.
@@ -57,13 +56,13 @@ actually completed. Delete merged topic branches, not shared integration branche
 4. **Publish evidence**, including negative outcomes, deviations and failed
    controls. Provide commands, source and artifact identities, environment,
    measured costs and uncertainty. State what cannot be reproduced and why.
-5. **Publish findings on the Wiki.** Link the exact evidence revision from a new
-   Wiki journal entry. Update the question register and living roadmap together.
+5. **Publish findings** to dev@rai.apache.org, linking the exact evidence
+   revision, and update the roadmap and question register together.
    Record why each alternative was set aside and what would reopen it. At each
    milestone transition revisit those questions. Correct prior conclusions in
    a linked follow-up rather than silently rewriting history.
 
-For example, [modular cognition](https://github.com/AtA-Systems/trashpanda/wiki/Cognition)
-uses `COG-RQ-006` for a question, `COG-J-008` for a decision, `COG-EXP-012` for
+For example, the [modular cognition](https://github.com/AtA-Systems/trashpanda/wiki/Cognition)
+history uses `COG-RQ-006` for a question, `COG-J-008` for a decision, `COG-EXP-012` for
 an experiment and `COG-MS-002` for a milestone. Keep IDs stable across changes
 of priority. Completing an issue does not require a positive scientific outcome.

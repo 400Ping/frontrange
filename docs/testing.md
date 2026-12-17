@@ -1,6 +1,6 @@
 # Testing and CI
 
-Trashpanda's required feature tests run on generated data and tiny CPU recipes. They do not need accounts, downloaded model weights, a GPU, or a runtime network connection. Installation may use the package index; runtime tests set the Hugging Face offline flags and use only project-owned tokenizers and fixtures.
+Front Range's required feature tests run on generated data and tiny CPU recipes. They do not need accounts, downloaded model weights, a GPU, or a runtime network connection. Installation may use the package index; runtime tests set the Hugging Face offline flags and use only project-owned tokenizers and fixtures.
 
 Run the suite locally from a checkout with Python 3.11 or newer:
 

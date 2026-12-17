@@ -19,11 +19,10 @@
 
 import type {Config} from '@docusaurus/types';
 import type {Options, ThemeConfig} from '@docusaurus/preset-classic';
-import {brandFor, defaultBrand, deployment, organization} from './site';
+import {asfLinks, brand, deployment, legalNotice, lists, organization} from './site';
 import repoLinks from './repoLinks';
 
 const {url, baseUrl, repository} = deployment;
-const brand = brandFor(defaultBrand);
 
 export default {
   title: brand.name,
@@ -54,18 +53,22 @@ export default {
     navbar: {items: [
       {to: '/docs/', label: 'Docs', position: 'left'},
       {to: '/docs/roadmap/', label: 'Roadmap', position: 'left'},
-      {href: `${repository}/wiki`, label: 'Research', position: 'left'},
+      {href: `${repository}/blob/main/CONTRIBUTING.md`, label: 'Contribute', position: 'left'},
+      {type: 'dropdown', label: 'Apache', position: 'right', items: asfLinks},
       {href: repository, label: 'GitHub', position: 'right'},
     ]},
     footer: {
       links: [
-        {label: 'Documentation', to: '/docs/'},
-        {label: 'Contributing', href: `${repository}/blob/main/CONTRIBUTING.md`},
-        {label: 'Discussions', href: `${repository}/discussions`},
-        {label: 'Apache-2.0 license', href: `${repository}/blob/main/LICENSE`},
-        ...organization.links,
+        {title: brand.name, items: [
+          {label: 'Documentation', to: '/docs/'},
+          {label: 'Contributing', href: `${repository}/blob/main/CONTRIBUTING.md`},
+          {label: `Mailing list (${lists.dev})`, href: lists.devArchive},
+          {label: 'Issues', href: `${repository}/issues`},
+          {label: 'Source code', href: repository},
+        ]},
+        {title: 'Apache Software Foundation', items: asfLinks},
       ],
-      copyright: brand.name,
+      copyright: legalNotice,
     },
   } satisfies ThemeConfig,
 } satisfies Config;

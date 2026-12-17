@@ -9,10 +9,10 @@ the LLM gateway.
 
 ```mermaid
 flowchart LR
-  subgraph GitHub["GitHub: AtA-Systems/trashpanda"]
+  subgraph GitHub["GitHub: apache/frontrange"]
     code["source + docker/Dockerfile"] --> ci["Actions: build both flavors,<br/>test without a GPU"]
   end
-  ci -->|push| ghcr[("ghcr.io/ata-systems/trashpanda<br/>:…-pascal-cu126  :…-modern-cu130")]
+  ci -->|push| ghcr[("ghcr.io/apache/frontrange<br/>:…-pascal-cu126  :…-modern-cu130")]
   ghcr -->|docker pull by digest| host
   subgraph host["GPU host (bare metal or VM)"]
     run["docker run … trashpanda train"] --> ckpt["checkpoints<br/>/data/runs/NAME"]
@@ -136,7 +136,7 @@ docker run --rm \
   -v /data/datasets/fw-40m-titanx:/data/prepared:ro \
   -v /data/runs:/runs \
   -v /data/models/huggingface:/hf \
-  ghcr.io/ata-systems/trashpanda@sha256:<digest> \
+  ghcr.io/apache/frontrange@sha256:<digest> \
   python -m trashpanda train --recipe 40m-titanx --data /data/prepared \
     --output /runs/40m-titanx --gpus 2 --microbatch-size 16
 ```
@@ -171,7 +171,7 @@ sequenceDiagram
 The same pattern runs every other step:
 
 ```bash
-IMG=ghcr.io/ata-systems/trashpanda@sha256:<digest>
+IMG=ghcr.io/apache/frontrange@sha256:<digest>
 RUN="docker run --rm --gpus all --ipc=host --user $(id -u):$(id -g) -e HOME=/work -v /data/runs:/runs -v /data/models/huggingface:/hf"
 $RUN -v /data/datasets/fw-40m-titanx:/data/prepared:ro $IMG python -m trashpanda evaluate --checkpoint /runs/40m-titanx/checkpoint-00012231.pt --data /data/prepared --device cuda --max-batches 50
 $RUN $IMG python -m trashpanda sample --checkpoint /runs/40m-titanx/checkpoint-00012231.pt --prompt 'The water cycle' --device cuda --temperature 0.7 --top-k 40
@@ -223,31 +223,31 @@ embeddings, and compares it with the model rebuilt from the checkpoint: logits w
 1e-4 and identical greedy tokens. Logs and `report.json` files go to
 `./test-results/<image>-<time>/`. vLLM skips on Pascal (it needs compute 7.0+).
 
-## Publish images to `ghcr.io/ata-systems`
+## Publish images to `ghcr.io/apache`
 
 ```mermaid
 flowchart LR
   push["git push to main<br/>or tag v0.1.0"] --> wf["docker.yml<br/>matrix: pascal, modern"]
   wf --> b["build"] --> t["test inside image<br/>unit-tests + e2e-tiny"]
   t -->|pass, not a PR| p["push with GITHUB_TOKEN<br/>(packages: write)"]
-  p --> g[("ghcr.io/ata-systems/trashpanda")]
+  p --> g[("ghcr.io/apache/frontrange")]
   t -->|fail| x["nothing pushed"]
 ```
 
-One-time setup in the `AtA-Systems` GitHub organization (an org owner can do all of it;
-with GitHub's default org settings, steps 1 and 2 are already true):
+The workflow pushes with the repository's own `GITHUB_TOKEN`, so no personal
+token or secret is needed. Two things are outside the committers' control and go
+through ASF Infra:
 
-1. **Actions allowed:** Settings → Actions → General: allow the actions the workflow
-   uses (`actions/*`, `docker/setup-buildx-action`, `docker/build-push-action`), and
-   under "Workflow permissions" allow read and write, or keep read-only (the workflow
-   asks for `packages: write` itself).
-2. **Package creation:** Settings → Packages: let members (or at least the repo's
-   workflows) create container packages.
-3. **After the first push:** the package `trashpanda` appears under the organization's
-   Packages. It starts private. In its settings, confirm it's linked to the
-   `trashpanda` repository (the image's `org.opencontainers.image.source` label does
-   this), and grant the repo's Actions write access if the next push is refused.
-   Make it public only when we decide to.
+1. **Actions allowed:** apache/* repositories may only use actions on the ASF
+   allowlist. `actions/*` are allowed; check that the pinned versions of
+   `docker/setup-buildx-action` and `docker/build-push-action` are on the
+   [approved list](https://github.com/apache/infrastructure-actions) before the
+   first run, or the job fails to start.
+2. **The package:** after the first push, `frontrange` appears under the apache
+   organization's packages, linked to this repository by the image's
+   `org.opencontainers.image.source` label. Its visibility and access settings
+   belong to the organization; ask Infra if the push is refused or to make the
+   package public.
 
 From then on:
 
@@ -256,20 +256,25 @@ From then on:
 - **Pull requests** build and test, but don't push.
 - The run summary prints each image's digest. Put that digest in job definitions.
 
-Pushing by hand (from Bob, before CI is set up): GHCR only accepts a
+Pushing by hand (for testing, before CI is set up): GHCR only accepts a
 [personal access token (classic)](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)
 with `write:packages`:
 
 ```bash
 echo "$CR_PAT" | docker login ghcr.io -u <github-user> --password-stdin
-docker tag trashpanda:dev-pascal ghcr.io/ata-systems/trashpanda:sha-$(git rev-parse --short HEAD)-pascal
-docker push ghcr.io/ata-systems/trashpanda:sha-$(git rev-parse --short HEAD)-pascal
+docker tag trashpanda:dev-pascal ghcr.io/apache/frontrange:sha-$(git rev-parse --short HEAD)-pascal
+docker push ghcr.io/apache/frontrange:sha-$(git rev-parse --short HEAD)-pascal
 ```
 
 Pulling on GPU hosts while the package is private needs `docker login ghcr.io` with a
 token that has `read:packages`, ideally a machine account's, not a person's.
 
 ## Publish models to Hugging Face (`ata-systems`)
+
+The models published so far live in the `ata-systems` organization, and the
+examples on this page use them. Where Front Range publishes from now on, possibly
+an `apache` organization on Hugging Face, is still to be decided; the steps work
+for any organization you can write to.
 
 ```mermaid
 flowchart LR
@@ -283,7 +288,7 @@ flowchart LR
 One-time setup (done for `akm-hf` on Bob, 2026-11-22):
 
 1. **Organization:** [huggingface.co/ata-systems](https://huggingface.co/ata-systems)
-   exists, type Company. Its username is lowercase, matching `ghcr.io/ata-systems`,
+   exists, type Company. Its username is lowercase,
    so model ids are `ata-systems/<name>`. Admins add people under the org's Members.
 2. **A personal, fine-grained token.** Organization-level access tokens and service
    accounts are paid features, but a personal token from an org admin or writer can
@@ -462,7 +467,7 @@ docker run -d --name tp-train --restart no \
   -v /data/datasets/NAME:/data/prepared:ro \
   -v /data/runs:/runs \
   -v /data/models/huggingface:/hf \
-  ghcr.io/ata-systems/trashpanda@sha256:<modern digest> \
+  ghcr.io/apache/frontrange@sha256:<modern digest> \
   python -m trashpanda train --recipe 300m-a100 --data /data/prepared \
     --output /runs/NAME --microbatch-size 4
 docker logs -f tp-train
@@ -482,7 +487,7 @@ docker logs -f tp-train
 ```bash
 nvidia-smi                       # RTX PRO 6000 Blackwell Max-Q, driver 580+
 docker run --rm --gpus all ubuntu:24.04 nvidia-smi -L
-docker/test-image.sh ghcr.io/ata-systems/trashpanda:main-modern \
+docker/test-image.sh ghcr.io/apache/frontrange:main-modern \
   --data /data/datasets/fw-40m-titanx --gpu-memory-fraction 0.20
 ```
 

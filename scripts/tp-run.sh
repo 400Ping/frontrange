@@ -50,7 +50,7 @@
 #                              --apache-repos and --seed, and rebuilds the raw folder if missing.
 #   --dataset DIR              use an already prepared dataset, skip the data stages
 #   --runner docker|venv       where trashpanda runs                   [docker]
-#   --image REF                [ghcr.io/ata-systems/trashpanda:main-pascal]
+#   --image REF                [ghcr.io/apache/frontrange:main-pascal]
 #   --gpus N                   [all GPUs nvidia-smi sees]
 #   --microbatch N             per-GPU microbatch                      [recipe default]
 #   --max-steps N              stop training after N optimizer steps (quick tests)
@@ -77,7 +77,7 @@ HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 FANS_PY=$HERE/tp-fans.py
 
 SIZE=40m TOKENS="" DATA=mix APACHE=60 FINEWEB=60000 SEED=1 DATASET="" RUNNER=docker APACHE_FROM=""
-IMAGE=ghcr.io/ata-systems/trashpanda:main-pascal GPUS="" MICRO="" MAX_STEPS="" FANS=on
+IMAGE=ghcr.io/apache/frontrange:main-pascal GPUS="" MICRO="" MAX_STEPS="" FANS=on
 PUBLISH="" NAME="" YES=0 DRY=0 SET=0 TRAIN_SEED="" BENCH=standard
 
 die() { echo "tp-run: $*" >&2; exit 1; }

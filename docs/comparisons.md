@@ -1,8 +1,8 @@
-# How Trashpanda relates to Sourcelume and OLMo
+# How Front Range relates to Sourcelume and OLMo
 
 [Executive summary](../README.md) · [Vision](vision.md)
 
-These projects overlap in useful ways. Trashpanda's differentiation is its
+These projects overlap in useful ways. Front Range's differentiation is its
 **intended organizational workflow**, not a claim that it already delivers more
 provenance, stronger privacy, or better models than either project.
 
@@ -19,15 +19,15 @@ README explicitly distinguishes the producer's unsigned, self-asserted claims
 from certification. Its registry example resolves referenced dataset records'
 current status at query time; that status is not an independent legal approval.
 
-**Trashpanda's intended distinction:** an organization-facing path for producing
+**Front Range's intended distinction:** an organization-facing path for producing
 usable models on organization-approved data, selecting supported model recipes,
 retaining auditable evidence, and eventually collaborating across organizations.
 First Model is the initial training milestone, not that whole product.
 
-**Where we are today:** Trashpanda has local shard hashes, tokenizer metadata,
+**Where we are today:** Front Range has local shard hashes, tokenizer metadata,
 configuration, and checkpoint state, but no Sourcelume record generation,
 registry integration, or signed model-bound provenance. Sourcelume Sample already
-demonstrates a provenance exchange workflow that Trashpanda does not yet have.
+demonstrates a provenance exchange workflow that Front Range does not yet have.
 The [provenance proposal](roadmap/provenance.md) considers compatibility with
 Sourcelume rather than inventing a competing standard or claiming integration exists.
 
@@ -39,14 +39,14 @@ configurations, data references, and checkpoints. The original repository direct
 new work to [OLMo-core](https://github.com/allenai/OLMo-core), which provides modeling
 and training building blocks and official training scripts.
 
-**Trashpanda's intended distinction:** helping a particular organization answer
+**Front Range's intended distinction:** helping a particular organization answer
 “which inputs were approved for *our* model, what actually happened in this run,
 and what evidence travels with the resulting weights?” This complements open
 research releases rather than dismissing their transparency. OLMo's openness is
 valuable; whether a specific release satisfies an organization's policy still
 requires review of that release and its inputs.
 
-**Where we are today:** Trashpanda constructs Transformers Llama and tiny GPT-2
+**Where we are today:** Front Range constructs Transformers Llama, GPT-2 and Qwen3
 models; it neither uses OLMo as a dependency nor trains an OLMo recipe. OLMo could be evaluated as a
 future [model-selection](roadmap/model-selection.md) candidate, subject to
 architecture, tokenizer, licensing, export, and recovery validation. That is a
@@ -54,11 +54,11 @@ proposal, not a supported CLI option or a promise to adopt OLMo-core.
 
 ## At a glance
 
-| Project | Primary role described by its documentation | Relationship to Trashpanda |
+| Project | Primary role described by its documentation | Relationship to Front Range |
 | --- | --- | --- |
 | Sourcelume Sample | Small executable demonstration of training-data provenance records and registry exchange | Reference for provenance integration; not something to dismiss as “just a toy model” |
-| OLMo / OLMo-core | Open model releases and modeling/training infrastructure | Relevant model ecosystem and transparency reference; not an implemented Trashpanda backend |
-| Trashpanda | Currently a small Llama/GPT-2 training pipeline; intended to become an organizational model-production and supply-chain assurance workflow | Reuse frameworks and standards; implement the organization-specific evidence and approval workflow |
+| OLMo / OLMo-core | Open model releases and modeling/training infrastructure | Relevant model ecosystem and transparency reference; not an implemented Front Range backend |
+| Front Range | An organizational model-production and supply-chain assurance workflow; today, single-machine Llama, GPT-2 and Qwen3 training with offline provenance | Reuse frameworks and standards; implement the organization-specific evidence and approval workflow |
 
 ## Sources and scope
 

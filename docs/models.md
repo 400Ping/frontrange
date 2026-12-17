@@ -1,6 +1,6 @@
 # Supported models
 
-Trashpanda supports a small, explicit model catalogue. A model is supported
+Front Range supports a small, explicit model catalogue. A model is supported
 only when its architecture adapter, tokenizer/data contract, checkpoint resume,
 evaluation, sampling, native Hugging Face export, and offline CPU test path are
 implemented together.
@@ -23,7 +23,7 @@ trashpanda train --model gpt2 --recipe tiny \
 ```
 
 All implemented models are randomly initialized demonstration/training
-recipes. “Implemented” does not mean that Trashpanda ships pretrained weights,
+recipes. “Implemented” does not mean that Front Range ships pretrained weights,
 claims model quality, or accepts arbitrary remote Hugging Face code. Resume,
 evaluation, sampling, export, and checkpoint identity are derived from the
 selected architecture and reject incompatible configurations.
@@ -37,7 +37,7 @@ could move to Implemented.
 
 | Candidate | Why investigate | Official reference |
 | --- | --- | --- |
-| OLMo | Open research model family already relevant to Trashpanda's ecosystem | [Transformers OLMo docs](https://huggingface.co/docs/transformers/model_doc/olmo) |
+| OLMo | Open research model family already relevant to Front Range's ecosystem | [Transformers OLMo docs](https://huggingface.co/docs/transformers/model_doc/olmo) |
 | Mistral | Extends decoder coverage alongside the pinned production tokenizer | [Transformers Mistral docs](https://huggingface.co/docs/transformers/model_doc/mistral) |
 | GPT-NeoX | Exercises another causal decoder implementation and configuration shape | [Transformers GPT-NeoX docs](https://huggingface.co/docs/transformers/model_doc/gpt_neox) |
 | OPT | Adds a decoder family with learned positional embeddings and distinct defaults | [Transformers OPT docs](https://huggingface.co/docs/transformers/model_doc/opt) |

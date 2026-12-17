@@ -1,27 +1,34 @@
-# Trashpanda
+# Front Range
 
 **Open-weight models with an accountable supply chain.**
 
-Trashpanda is being built for organizations that need models trained on known,
-organization-approved data—and evidence of what went into them. The goal is a
-practical workflow for selecting a model, training it, and delivering weights
-with inspectable provenance, not another PyTorch or Hugging Face replacement.
+Organizations that want to use an open-weight model increasingly have to answer
+questions a model card can't: which data went into it, who approved that data,
+how the model was produced, and whether anyone can check. Front Range is a
+workflow for training models on data an organization has reviewed and approved,
+and delivering the weights with a portable, verifiable record of their lineage.
 
-**Today:** an experimental single-machine causal-LM training foundation with
-CLI-selectable Llama, GPT-2, and Qwen3 architectures (including a deep-and-thin
-`cognitive-core` recipe), plus an offline-first, inspectable provenance bundle
-and a local, synthetic-data federated training prototype. Provenance records
-are evidence mechanisms, not a delivered certification, legal conclusion,
-safety verdict, or privacy guarantee. [Read the vision and boundaries →](docs/vision.md)
+It is built for the engineers who train models and for the security, legal,
+procurement and governance teams who decide whether a model can be used. It
+builds on PyTorch, Hugging Face Transformers and existing provenance standards
+rather than replacing them. [Vision and boundaries →](docs/vision.md)
 
-## Research and development
+Front Range is developed at [The Apache Software Foundation](https://www.apache.org/)
+as part of the [Responsible AI Initiative](https://rai.apache.org/).
 
-Before proposing research or a substantial design change, read [CONTRIBUTING.md](CONTRIBUTING.md).
-The [Research Wiki](https://github.com/AtA-Systems/trashpanda/wiki) records what
-we tried, why we changed direction and which questions are worth revisiting.
-Use [Discussions](https://github.com/AtA-Systems/trashpanda/discussions/85) for
-ideas and interpretations, [issues](https://github.com/AtA-Systems/trashpanda/issues)
-for agreed work. [Trashpanda Research](https://github.com/AtA-Systems/trashpanda-research) holds experiment protocols, runners and evidence; [software benchmarks](https://github.com/AtA-Systems/trashpanda/blob/main/reports/README.md) stay in the Trashpanda repository.
+## How it works
+
+1. **Prepare** approved data into token shards, recording each source, version and hash.
+2. **Train** a supported architecture from scratch, with checkpoints that resume
+   with the same data order, optimizer and random state.
+3. **Evaluate and export** native Hugging Face weights and tokenizer files, checked
+   against the checkpoint they came from.
+4. **Verify** the exported bundle offline: the provenance records link the weights
+   back to their data, configuration and training run.
+
+Provenance records are evidence, not a certification, legal conclusion, safety
+verdict or privacy guarantee. A hash proves which bytes were used; whether the
+organization had permission to use them remains its own decision.
 
 ## What is implemented
 
@@ -35,11 +42,6 @@ for agreed work. [Trashpanda Research](https://github.com/AtA-Systems/trashpanda
 | Provenance-carrying checkpoints/exports | Versioned input/preparation/run/evaluation/artifact records, canonical identities, payload hashes, offline verification, and native HF export bundles. Adopters still provide policy/trust and interpret claims. [Implementation contract](docs/implementation/provenance.md) |
 | Local federated training prototype | Two local CPU participant processes, bounded round-local training, deterministic weighted averaging, crash-resumable file exchange, held-out evaluation, and portable round provenance using synthetic data. This is a research fixture, not a privacy guarantee or cross-machine service. [Federation implementation](docs/implementation/federation.md) · [Quickstart](docs/getting-started-federation.md) |
 
-[First Model (#1)](https://github.com/AtA-Systems/trashpanda/issues/1) is the initial
-milestone, not the whole project. Historical A100 records describe bounded
-experiments; **the configured 6B-target training and final-artifact delivery are
-not established as complete**. [Evidence and artifact availability →](docs/experiments.md)
-
 ## What is next
 
 | Direction | Proposed implementation |
@@ -52,23 +54,23 @@ Additional model families and cross-organization/privacy-protected federation re
 The provenance CLI is a working local feature; it does not publish implicitly.
 The [roadmap](docs/roadmap/README.md) tracks remaining first-model work.
 
-## Where Trashpanda fits
+## Where Front Range fits
 
 - **Apache Sourcelume Sample** demonstrates training-data provenance records and
-  registry exchange. Trashpanda includes an optional, explicitly invoked
+  registry exchange. Front Range includes an optional, explicitly invoked
   Sourcelume exchange adapter; local provenance and verification remain
   independent of any registry.
 - **OLMo / OLMo-core** provide open models and research training infrastructure.
-  Trashpanda's intended focus is the organization's approved inputs and evidence
+  Front Range's intended focus is the organization's approved inputs and evidence
   for *its* model, rather than another model family or general training framework.
 
 [Detailed comparison, current gaps, and upstream sources →](docs/comparisons.md)
 
-## Start here
+## Get started
 
 [Browse the technical documentation](docs/README.md) or [preview the website locally](website/README.md).
 
-- [Google Colab walkthrough](examples/trashpanda_colab.ipynb) · [Open in Colab](https://colab.research.google.com/github/rawkintrevo/trashpanda/blob/main/examples/trashpanda_colab.ipynb):
+- [Google Colab walkthrough](examples/trashpanda_colab.ipynb) · [Open in Colab](https://colab.research.google.com/github/apache/frontrange/blob/main/examples/trashpanda_colab.ipynb):
   select Llama or GPT-2, persist data and checkpoints in Google Drive, resume across
   sessions, and inspect/export a provenance-carrying model.
 - [CPU quickstart](docs/getting-started.md): exercise preparation, training, resume,
@@ -87,20 +89,38 @@ The [roadmap](docs/roadmap/README.md) tracks remaining first-model work.
   synthetic participants, resume a local round, evaluate and export offline.
 - [Implementation map](docs/implementation/README.md): source modules and current limitations.
 - [Testing and CI](docs/testing.md): run the bounded feature acceptance suite and inspect CI/release validation evidence.
-- [Data and compute examples](docs/experiments.md): optional FineWeb-Edu and A100/Colab workflows.
+- [Data and compute examples](docs/experiments.md): optional FineWeb-Edu and A100/Colab workflows, and records of early runs.
 
-Project code is [Apache-2.0 licensed](LICENSE). Data, tokenizer, and weight rights
-require separate review. “Approved data” means approved under an organization's
-policy—not automatically safe, legally cleared, or certified by Trashpanda.
+The command-line tool and Python package are still named `trashpanda`, the
+project's name before it moved to the ASF.
 
-For contributions, start with the [open issues](https://github.com/AtA-Systems/trashpanda/issues)
-and distinguish fixes to current behavior from changes to the proposed designs.
+## Community
 
-### Experimental latent cognition
+- **Mailing list:** [dev@rai.apache.org](https://lists.apache.org/list.html?dev@rai.apache.org)
+  for design discussion, proposals and questions. Subscribe by emailing
+  dev-subscribe@rai.apache.org.
+- **Issues:** [apache/frontrange issues](https://github.com/apache/frontrange/issues)
+  for agreed work and bugs.
+- **Contributing:** read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing a
+  substantial change.
 
-The separate [`trashpanda cognition` recipe](docs/getting-started-cognition.md)
-runs a small offline bilingual, recurrent, memory-backed prototype. Tiny
-execution is not a quality result and does not change the existing Qwen3
-`cognitive-core` recipe or native Hugging Face exports.
+## History
 
-[Research roadmap](https://github.com/AtA-Systems/trashpanda/wiki/Cognition-Roadmap) · [Research journal](https://github.com/AtA-Systems/trashpanda/wiki/Cognition-Journal) · [Experiment reports](https://github.com/AtA-Systems/trashpanda/wiki/Cognition-Experiments)
+Front Range began as Trashpanda at AtA Systems. Its early milestones, such as
+the [first ~300M-parameter model](docs/roadmap/first-model.md) and bounded A100
+benchmark runs, exercise the training path; they are a foundation for the
+workflow above, not its goal. Their records, the research
+wiki and discussions, and the cognition experiments' tests stay in the
+[Trashpanda repository](https://github.com/AtA-Systems/trashpanda).
+[Trashpanda Research](https://github.com/AtA-Systems/trashpanda-research) holds
+experiment protocols, runners and evidence. The
+[latent cognition prototype](docs/getting-started-cognition.md) remains here as
+an experimental recipe; it doesn't change the Qwen3 `cognitive-core` recipe or
+native Hugging Face exports.
+
+## License
+
+Front Range is [Apache-2.0 licensed](LICENSE); see also [NOTICE](NOTICE). The
+license covers project code. Rights to data, tokenizers and trained weights need
+separate review. "Approved data" means approved under an organization's policy,
+not automatically safe, legally cleared, or certified by Front Range.

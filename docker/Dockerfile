@@ -63,7 +63,7 @@ WORKDIR /work
 
 LABEL org.opencontainers.image.title="trashpanda-${TP_FLAVOR}" \
       org.opencontainers.image.description="trashpanda small-LM training (${TP_FLAVOR} GPUs)" \
-      org.opencontainers.image.source="https://github.com/AtA-Systems/trashpanda" \
+      org.opencontainers.image.source="https://github.com/apache/frontrange" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.revision="${VCS_REF}" \
       org.opencontainers.image.version="${VERSION}-${TP_FLAVOR}"

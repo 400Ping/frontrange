@@ -23,67 +23,80 @@ import Layout from '@theme/Layout';
 import {useBrand} from '../brand';
 import styles from './index.module.css';
 
-const stages = [
+const questions = [
   {
-    title: 'Prepare',
-    text: 'Tokenize local documents, pack sequences and record which sources contributed to each split.',
+    title: 'What went in?',
+    text: 'Each data split records its sources, versions and content hashes, so a model can be traced to the exact inputs it was trained on.',
     to: '/docs/implementation/data',
   },
   {
-    title: 'Train',
-    text: 'Choose a model and recipe, initialize the weights from scratch and run the first updates.',
-    to: '/docs/models',
-  },
-  {
-    title: 'Resume',
-    text: 'Restart from a checkpoint and continue with the same data, model and training settings.',
+    title: 'How was it made?',
+    text: 'The model, recipe, tokenizer, settings and checkpoints are recorded, and training resumes from saved state with the same data order.',
     to: '/docs/implementation/training',
   },
   {
-    title: 'Evaluate',
-    text: 'Measure loss on the validation split and sample a continuation from a fixed prompt.',
-    to: '/docs/getting-started#evaluate-sample-and-export',
-  },
-  {
-    title: 'Export',
-    text: 'Package the model and tokenizer together, then reload them offline to check the export.',
-    to: '/docs/implementation/export',
-  },
-  {
-    title: 'Verify',
-    text: 'Check file hashes and follow the links between provenance records without loading the model.',
+    title: 'Can anyone check?',
+    text: 'Exported weights carry a provenance bundle that can be verified offline, without loading the model or trusting a registry.',
     to: '/docs/implementation/provenance',
   },
+];
+
+const stages = [
+  {title: 'Prepare', text: 'Tokenize approved documents, pack sequences and record which sources contributed to each split.', to: '/docs/implementation/data'},
+  {title: 'Train', text: 'Choose a supported architecture and recipe, then train from scratch on the prepared data.', to: '/docs/models'},
+  {title: 'Resume', text: 'Restart from a checkpoint and continue with the same data, model and training settings.', to: '/docs/implementation/training'},
+  {title: 'Evaluate', text: 'Measure loss on the validation split and sample a continuation from a fixed prompt.', to: '/docs/getting-started#evaluate-sample-and-export'},
+  {title: 'Export', text: 'Package native Hugging Face weights and tokenizer, then reload them offline to check the export.', to: '/docs/implementation/export'},
+  {title: 'Verify', text: 'Check file hashes and follow the links between provenance records without loading the model.', to: '/docs/implementation/provenance'},
 ];
 
 export default function Home() {
   const brand = useBrand();
   return (
     <Layout
-      title="Language model experiments"
-      description="Train a small language model from scratch, resume a checkpoint and verify the exported files offline.">
+      title="Open-weight models with an accountable supply chain"
+      description="Train open-weight language models on data your organization has approved, and deliver them with a verifiable record of what went into them.">
       <main className={styles.page}>
         <header className={styles.hero}>
           <div>
-            <p className={styles.label}>Experimental training toolkit</p>
+            <p className={styles.label}>Apache Responsible AI Initiative</p>
             <h1>{brand.name}</h1>
             <p className={styles.intro}>
-              Train a language model from scratch. Trace the exported weights back to the checkpoints, data and settings behind the run.
+              Train open-weight language models on data your organization has approved, and deliver them with a verifiable record of what went into them.
             </p>
             <div className={styles.actions}>
-              <Link className="button button--primary button--lg" to="/docs/getting-started">
-                CPU quickstart <span aria-hidden="true">→</span>
+              <Link className="button button--primary button--lg" to="/docs/vision">
+                Why {brand.name} <span aria-hidden="true">→</span>
               </Link>
-              <Link to="/docs/">Browse documentation</Link>
+              <Link to="/docs/getting-started">CPU quickstart</Link>
             </div>
           </div>
           <img className={styles.art} src={brand.hero} alt="" />
         </header>
+
+        <section className={styles.workflow} aria-labelledby="why">
+          <p className={styles.label}>The problem</p>
+          <div className={styles.heading}>
+            <h2 id="why">A model you can account for</h2>
+            <p>
+              Downloadable weights rarely say what data they were trained on. Security, legal and governance teams need more than a model card before they can approve a model for use. {brand.name} is the workflow that answers their questions, built on PyTorch and Hugging Face rather than replacing them.
+            </p>
+          </div>
+          <ol className={styles.stages}>
+            {questions.map(({title, text, to}) => (
+              <li key={title}>
+                <h3><Link to={to}>{title} <span aria-hidden="true">→</span></Link></h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
         <section className={styles.workflow} aria-labelledby="workflow">
           <p className={styles.label}>The workflow</p>
           <div className={styles.heading}>
-            <h2 id="workflow">From source to export</h2>
-            <p>The CPU quickstart uses a generated 32-token vocabulary and six training updates. Once installed, it runs offline.</p>
+            <h2 id="workflow">From approved data to verified export</h2>
+            <p>Every stage runs on your own hardware, and the CPU quickstart needs no GPU or downloaded training data and runs offline once installed.</p>
           </div>
           <ol className={styles.stages}>
             {stages.map(({title, text, to}, index) => (
@@ -97,21 +110,25 @@ export default function Home() {
             ))}
           </ol>
         </section>
-        <section className={styles.scope} aria-labelledby="scope">
+
+        <section className={styles.scope} aria-labelledby="status">
           <div>
-            <p className={styles.label}>Experimental scope</p>
-            <h2 id="scope">What the checks tell you</h2>
+            <p className={styles.label}>Project status</p>
+            <h2 id="status">Early and open about its limits</h2>
           </div>
           <div>
             <p>
-              The tiny run tests whether the training steps work together. It doesn’t measure model quality or demonstrate recovery after machine loss. The <Link to="/docs/models">supported models</Link> are training recipes, not pretrained weights.
+              Today {brand.name} trains Llama, GPT-2 and Qwen3 models on a single machine, carries provenance through checkpoints and exports, and includes a local prototype of federated training. Training across organizations, with each one&apos;s data staying in its own environment, is on the <Link to="/docs/roadmap/">roadmap</Link>.
             </p>
             <p>
-              An unsigned export can pass <Link to="/docs/implementation/provenance">integrity checks</Link> without proving who made it. You still need to decide which sources to trust and whether you have permission to use the data.
+              Provenance records are evidence, not a certification. A hash proves which bytes were used, not that you had permission to use them; that decision stays with your organization.
+            </p>
+            <p>
+              {brand.fullName}&trade; is developed at <Link href="https://www.apache.org/">The Apache Software Foundation</Link> as part of the <Link href="https://rai.apache.org/">Responsible AI Initiative</Link>. Discussion happens on the dev@rai.apache.org mailing list.
             </p>
             <div className={styles.actions}>
+              <Link to="/docs/vision">Vision and boundaries <span aria-hidden="true">→</span></Link>
               <Link to="/docs/testing">Testing and CI <span aria-hidden="true">→</span></Link>
-              <Link to="/docs/roadmap/">Software roadmap <span aria-hidden="true">→</span></Link>
             </div>
           </div>
         </section>

@@ -24,7 +24,7 @@
 #                        [--device DEV] [--gpu-memory-fraction F] [--recipe R] [--microbatch-size N]
 #                        [--hub-model REPO]
 #
-#   IMAGE     e.g. trashpanda:dev-pascal or ghcr.io/ata-systems/trashpanda:0.1.0-modern-cu130
+#   IMAGE     e.g. trashpanda:dev-pascal or ghcr.io/apache/frontrange:0.1.0-modern-cu130
 #   --data    a prepared dataset on the host (e.g. /data/datasets/fw-40m-titanx);
 #             enables the GPU training run. Mounted read-only.
 #   --gpus    GPUs for the GPU run and the multi-GPU tests (default: all visible)

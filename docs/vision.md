@@ -2,7 +2,7 @@
 
 [Executive summary](../README.md) · [Roadmap](roadmap/README.md)
 
-## Who Trashpanda is for
+## Who Front Range is for
 
 Organizations that need an open-weight model built from data they can identify,
 review, and approve—not just a downloadable set of weights. The intended users
@@ -30,11 +30,11 @@ code; the remaining mechanisms have [proposal write-ups](roadmap/README.md).
 
 ## Not another PyTorch or Hugging Face
 
-Trashpanda should build on training frameworks, model implementations, tokenizer
+Front Range should build on training frameworks, model implementations, tokenizer
 libraries, and interchange formats rather than replace them. Its intended value
 is the organization-facing workflow connecting approved inputs, model production,
-and portable evidence. Today it uses PyTorch and two explicit Transformers
-causal-LM adapters: Llama and tiny GPT-2.
+and portable evidence. Today it uses PyTorch and three explicit Transformers
+causal-LM adapters: Llama, GPT-2 and Qwen3.
 
 Likewise, it is not intended to replace a provenance standard or a registry.
 [Apache Sourcelume and OLMo](comparisons.md) address related concerns at different
@@ -44,7 +44,7 @@ infrastructure.
 ## What “known safe data” means here
 
 “Safe” is an organization's policy decision with evidence and limits, not a
-property Trashpanda can infer from a dataset name or a permissive code license.
+property Front Range can infer from a dataset name or a permissive code license.
 A useful record should say who approved which data for which purpose, under what
 terms, and when. It must distinguish:
 
@@ -64,7 +64,7 @@ presenting the resulting model as trained solely on the organization's own data.
 
 ## Boundaries
 
-The current project is an experimental foundation, not an enterprise assurance
-product or a certification authority. No Apache Software Foundation affiliation
-or endorsement is claimed. The [Apache-2.0 license](../LICENSE) covers project
+Front Range is an early-stage project of the Apache Software Foundation's
+Responsible AI Initiative, not an enterprise assurance product or a
+certification authority. The [Apache-2.0 license](../LICENSE) covers project
 code; it does not settle rights to datasets, tokenizers, or generated weights.

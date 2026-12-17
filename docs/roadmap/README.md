@@ -28,4 +28,4 @@ cross-organization transport and privacy guarantees remain proposed rather than
 silently advertised as project authority.
 
 First Model's exclusions keep that milestone small. They do not define permanent
-exclusions for Trashpanda's broader mission.
+exclusions for Front Range's broader mission.

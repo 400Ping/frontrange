@@ -18,10 +18,7 @@
 */
 
 import {createContext, useContext} from 'react';
-import {brandFor, defaultBrand, type BrandId} from '../site';
+import {brand} from '../site';
 
-export const BrandContext = createContext({
-  ...brandFor(defaultBrand),
-  select: (_id: BrandId) => {},
-});
+export const BrandContext = createContext(brand);
 export const useBrand = () => useContext(BrandContext);

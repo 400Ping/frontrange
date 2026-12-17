@@ -3,7 +3,7 @@
 [Executive summary](../README.md) · [First-model completion plan](roadmap/first-model.md)
 
 Colab and FineWeb-Edu are examples used while developing the first milestone.
-They are not Trashpanda's product definition or required providers.
+They are not Front Range's product definition or required providers.
 
 ## Historical evidence, not a completed production release
 
@@ -39,7 +39,7 @@ In a Mapache workspace these paths may contain `mapache-large-file-v1` deferred
 pointers rather than model bytes. Where the backing blob is available, materialize
 it with `mapache files pull <path>` before loading, then verify the manifest hash.
 That platform operation is not available to a normal Git clone and is not a
-Trashpanda storage implementation. Do not hash a pointer and mistake it for the
+Front Range storage implementation. Do not hash a pointer and mistake it for the
 model payload.
 
 The `.pt` metadata and the source HF export describe different training states.

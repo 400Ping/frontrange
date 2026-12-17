@@ -1,6 +1,6 @@
 # Local federation implementation
 
-Trashpanda's federation prototype runs entirely on one machine. A coordinator
+Front Range's federation prototype runs entirely on one machine. A coordinator
 process launches one worker process per participant. Each worker reads only its
 own prepared directory, trains the current tiny Llama checkpoint for a bounded
 number of optimizer steps, and writes a validated model update to a local
