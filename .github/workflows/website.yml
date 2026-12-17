@@ -1,5 +1,8 @@
 name: Website
 
+# Checks that the site builds. Publishing happens in apache/frontrange-site,
+# which builds this repo's main and serves it from its asf-site branch.
+
 on:
   pull_request:
   push:
@@ -25,22 +28,3 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PUBLISH_PAGES == 'true'
-        with:
-          path: website/build
-
-  deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PUBLISH_PAGES == 'true'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    concurrency: pages
-    environment:
-      name: github-pages
-      url: ${{ steps.publish.outputs.page_url }}
-    steps:
-      - uses: actions/deploy-pages@v4
-        id: publish

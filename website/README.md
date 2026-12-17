@@ -41,11 +41,12 @@ links. No foundation affiliation is implied by the brand preview.
 
 ## Publishing
 
-The website workflow builds PRs without deployment permissions. To publish,
-select **Settings → Pages → GitHub Actions**, then set the repository Actions
-variable `PUBLISH_PAGES` to `true`. Push to `main` or run **Website** manually
-on `main`. The default target is `https://ata-systems.github.io/trashpanda/`.
+The **Website** workflow here only checks that the site builds. The live site
+is published by [apache/frontrange-site](https://github.com/apache/frontrange-site):
+an hourly workflow there builds this repository's `main` and commits the output
+to its `asf-site` branch, which ASF serves at `https://frontrange.apache.org/`.
+Run its **Publish site** workflow by hand to publish right away. Don't edit
+anything in frontrange-site; send docs changes here.
 
 To move hosts, change `deployment.url` (origin), `baseUrl` (path with leading
-and trailing slashes) and `repository` in `site.ts`, then rebuild and serve the
-contents of `build/` at that path. Leave publishing disabled on other hosts.
+and trailing slashes) and `repository` in `site.ts`.
