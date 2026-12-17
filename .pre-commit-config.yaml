@@ -1,0 +1,31 @@
+repos:
+- repo: https://github.com/Lucas-C/pre-commit-hooks
+  rev: ad1b27d73581aa16cca06fc4a0761fc563ffe8e8  # frozen: v1.5.6
+  hooks:
+    - id: insert-license
+      name: add a license for all Python files
+      files: ^(src|scripts|tests|docker|examples)/.*\.pyi?$
+      args:
+        - --comment-style
+        - "|#|"
+        - --license-filepath
+        - scripts/ci/LICENSE-template.txt
+        - --fuzzy-match-generates-todo
+    - id: insert-license
+      name: add a license for shell scripts
+      files: \.sh$
+      args:
+        - --comment-style
+        - "|#|"
+        - --license-filepath
+        - scripts/ci/LICENSE-template.txt
+        - --fuzzy-match-generates-todo
+    - id: insert-license
+      name: add a license for TS files
+      files: ^website/.*\.tsx?$
+      args:
+        - --comment-style
+        - "/*| * |*/"
+        - --license-filepath
+        - scripts/ci/LICENSE-template.txt
+        - --fuzzy-match-generates-todo
