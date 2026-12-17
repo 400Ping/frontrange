@@ -31,7 +31,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           if [ "${{ matrix.dependencies }}" = "pinned-baseline" ]; then
-            python -m pip install -c ci/constraints-py311.txt '.[test,provenance]'
+            python -m pip install '.[test,provenance]'
           else
             python -m pip install '.[test,provenance]'
           fi

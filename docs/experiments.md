@@ -9,20 +9,21 @@ They are not Trashpanda's product definition or required providers.
 
 | Retained record | What it reports | Interpretation |
 | --- | --- | --- |
-| [`first-model-a100-benchmark.json`](../reports/first-model-a100-benchmark.json) | A100 80 GB; 120 updates; 31,441,920 targets; 39,213.5 measured targets/sec; validation loss 6.5309 on 262,016 targets | A bounded historical benchmark. This report explicitly says its remote artifacts were not retained. |
-| [`production-a100-120/run-metadata.json`](../artifacts/production-a100-120/run-metadata.json) and [`report/`](../artifacts/production-a100-120/report) | Another recorded A100-source result: 120 updates / 31,441,920 targets, loss 6.10694 / perplexity 448.963 on 1,119,709 validation targets | Keep this separate from the first report: different evaluation scope and recorded result. No quality comparison is established. |
-| [`checkpoint/verification.json`](../artifacts/production-a100-120/checkpoint/verification.json) | Step 1 / 2,047 targets, 200 optimizer-state entries, sampler position after loading | Metadata for a separately initialized offline recovery experiment, not the source run's step-120 optimizer history. It records no post-reload loss, gradients, parameter delta, or incremented training step. |
+| [`first-model-a100-benchmark.json`](https://github.com/AtA-Systems/trashpanda/blob/main/reports/first-model-a100-benchmark.json) | A100 80 GB; 120 updates; 31,441,920 targets; 39,213.5 measured targets/sec; validation loss 6.5309 on 262,016 targets | A bounded historical benchmark. This report explicitly says its remote artifacts were not retained. |
+| [`production-a100-120/run-metadata.json`](https://github.com/AtA-Systems/trashpanda/blob/main/artifacts/production-a100-120/run-metadata.json) and [`report/`](https://github.com/AtA-Systems/trashpanda/tree/main/artifacts/production-a100-120/report) | Another recorded A100-source result: 120 updates / 31,441,920 targets, loss 6.10694 / perplexity 448.963 on 1,119,709 validation targets | Keep this separate from the first report: different evaluation scope and recorded result. No quality comparison is established. |
+| [`checkpoint/verification.json`](https://github.com/AtA-Systems/trashpanda/blob/main/artifacts/production-a100-120/checkpoint/verification.json) | Step 1 / 2,047 targets, 200 optimizer-state entries, sampler position after loading | Metadata for a separately initialized offline recovery experiment, not the source run's step-120 optimizer history. It records no post-reload loss, gradients, parameter delta, or incremented training step. |
 
 These are curated records from earlier experiments, not independently rerun
 measurements in this documentation change. Their presence does not prove automatic
 provenance capture, faithful GPU recovery, or completion of the configured 6B targets.
-The [saved samples](../artifacts/production-a100-120/report/samples.json) are diagnostic
+The [saved samples](https://github.com/AtA-Systems/trashpanda/blob/main/artifacts/production-a100-120/report/samples.json) are diagnostic
 outputs, not a model capability benchmark.
 
 ## What a fresh clone contains
 
-Git tracks code, small tokenizer/configuration files, reports, and the
-[artifact manifest](../artifacts/production-a100-120/artifact-manifest.json).
+These records stay in the [Trashpanda repository](https://github.com/AtA-Systems/trashpanda), which tracks
+reports and the
+[artifact manifest](https://github.com/AtA-Systems/trashpanda/blob/main/artifacts/production-a100-120/artifact-manifest.json).
 It does **not** deliver the ignored large payloads:
 
 | Workspace-relative path | Recorded size |

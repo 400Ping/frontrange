@@ -1,0 +1,34 @@
+github:
+  description: "Front Range"
+  homepage: https://rai.apache.org/
+  del_branch_on_merge: true
+  features:
+    issues: true
+    wiki: false
+    discussions: false
+  enabled_merge_buttons:
+    squash:  true
+    squash_commit_message: DEFAULT
+    merge:   false
+    rebase:  true
+  custom_subjects:
+    new_pr: "[PR] {title} ({repository})"
+    close_pr: "Re: [PR] {title} ({repository})"
+    comment_pr: "Re: [PR] {title} ({repository})"
+    merge_pr: "Re: [PR] {title} ({repository})"
+    new_issue: "[I] {title} ({repository})"
+    comment_issue: "Re: [I] {title} ({repository})"
+    close_issue: "Re: [I] {title} ({repository})"
+    catchall: "[GH] {title} ({repository})"
+  # No reviews required: committers push. main refuses force-pushes and
+  # deletion.
+  protected_branches:
+    main: {}
+  # Docs site: .github/workflows/website.yml deploys with actions/deploy-pages,
+  # which .asf.yaml can't select (ghp_branch only takes the default branch or
+  # gh-pages). Leave Pages unset until that's settled with Infra.
+
+notifications:
+  commits:      commits@rai.apache.org
+  issues:       dev@rai.apache.org
+  pullrequests: dev@rai.apache.org
