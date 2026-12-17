@@ -29,3 +29,45 @@ repos:
         - --license-filepath
         - scripts/ci/LICENSE-template.txt
         - --fuzzy-match-generates-todo
+    - id: insert-license
+      name: add a license for CSS files
+      files: ^website/.*\.css$
+      args:
+        - --comment-style
+        - "/*| * |*/"
+        - --license-filepath
+        - scripts/ci/LICENSE-template.txt
+        - --fuzzy-match-generates-todo
+    - id: insert-license
+      name: add a license for the Dockerfile
+      files: (^|/)Dockerfile$
+      args:
+        - --comment-style
+        - "|#|"
+        - --license-filepath
+        - scripts/ci/LICENSE-template.txt
+        - --insert-license-after-regex
+        - "^# syntax=.*$"
+        - --fuzzy-match-generates-todo
+    - id: insert-license
+      name: add a license for pyproject.toml and workflows
+      files: ^(pyproject\.toml|\.github/workflows/.*\.ya?ml)$
+      args:
+        - --comment-style
+        - "|#|"
+        - --license-filepath
+        - scripts/ci/LICENSE-template.txt
+        - --fuzzy-match-generates-todo
+    # The issue template's header sits below its YAML front matter, which
+    # GitHub requires on the first line, so it's maintained by hand.
+    - id: insert-license
+      name: add a license for Markdown files
+      files: \.md$
+      exclude: ^\.github/ISSUE_TEMPLATE/
+      args:
+        - --comment-style
+        - "<!--|  |-->"
+        - --no-space-in-comment-prefix
+        - --license-filepath
+        - scripts/ci/LICENSE-template.txt
+        - --fuzzy-match-generates-todo

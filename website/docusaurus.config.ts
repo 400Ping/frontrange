@@ -30,7 +30,17 @@ export default {
   url, baseUrl,
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
-  markdown: {format: 'detect', mermaid: true, hooks: {onBrokenMarkdownLinks: 'throw'}},
+  markdown: {
+    format: 'detect', mermaid: true, hooks: {onBrokenMarkdownLinks: 'throw'},
+    // Docs start with the ASF license comment. Docusaurus takes a page's title
+    // from a leading H1, so drop the comment before the content is parsed.
+    parseFrontMatter: async ({defaultParseFrontMatter, ...params}) => {
+      const result = await defaultParseFrontMatter(params);
+      result.content = result.content.replace(
+        /^\s*<!--\s*Licensed to the Apache Software Foundation[\s\S]*?-->\s*/, '');
+      return result;
+    },
+  },
   presets: [['classic', {
     blog: false,
     docs: {
