@@ -32,7 +32,7 @@ in public on the mailing list, and contributions are accepted under the
 
 | Need | Place |
 |---|---|
-| Propose a design, challenge a claim, share a paper or describe a use case | [dev@rai.apache.org](https://lists.apache.org/list.html?dev@rai.apache.org) (subscribe: dev-subscribe@rai.apache.org) |
+| Propose a design, challenge a claim, share a paper or describe a use case | [dev@frontrange.apache.org](https://lists.apache.org/list.html?dev@frontrange.apache.org) (subscribe: dev-subscribe@frontrange.apache.org) |
 | Track agreed work and bugs | [Issues](https://github.com/apache/frontrange/issues) |
 | Explain the implementation and planned engineering | [Technical docs](docs/README.md) and [software roadmap](docs/roadmap/README.md) |
 | Report a security vulnerability | Privately, following the [ASF security process](https://www.apache.org/security/); not in a public issue |
@@ -65,7 +65,7 @@ actually completed. Delete merged topic branches, not shared integration branche
    including the history in the Trashpanda wiki.
    Search deferred and previously rejected alternatives, not just open issues.
    What did earlier work establish? What would this investigation add?
-2. **Discuss the design** on dev@rai.apache.org. Link the question ID, alternatives and observations
+2. **Discuss the design** on dev@frontrange.apache.org. Link the question ID, alternatives and observations
    that would distinguish them. Use the [research issue template](.github/ISSUE_TEMPLATE/research.md)
    when there is actionable work. A proposal does not authorize compute.
 3. **Before execution**, agree on scope, data rights, budget and stopping rules.
@@ -75,7 +75,7 @@ actually completed. Delete merged topic branches, not shared integration branche
 4. **Publish evidence**, including negative outcomes, deviations and failed
    controls. Provide commands, source and artifact identities, environment,
    measured costs and uncertainty. State what cannot be reproduced and why.
-5. **Publish findings** to dev@rai.apache.org, linking the exact evidence
+5. **Publish findings** to dev@frontrange.apache.org, linking the exact evidence
    revision, and update the roadmap and question register together.
    Record why each alternative was set aside and what would reopen it. At each
    milestone transition revisit those questions. Correct prior conclusions in

@@ -23,7 +23,7 @@ title: ''
   under the License.
 -->
 
-<!-- Read CONTRIBUTING.md. For exploratory ideas, start a thread on dev@rai.apache.org. -->
+<!-- Read CONTRIBUTING.md. For exploratory ideas, start a thread on dev@frontrange.apache.org. -->
 
 ## Question and context
 

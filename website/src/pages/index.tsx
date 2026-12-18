@@ -124,7 +124,7 @@ export default function Home() {
               Provenance records are evidence, not a certification. A hash proves which bytes were used, not that you had permission to use them; that decision stays with your organization.
             </p>
             <p>
-              {brand.fullName}&trade; is developed at <Link href="https://www.apache.org/">The Apache Software Foundation</Link> as part of the <Link href="https://rai.apache.org/">Responsible AI Initiative</Link>. Discussion happens on the dev@rai.apache.org mailing list.
+              {brand.fullName}&trade; is developed at <Link href="https://www.apache.org/">The Apache Software Foundation</Link> as part of the <Link href="https://rai.apache.org/">Responsible AI Initiative</Link>. Discussion happens on the dev@frontrange.apache.org mailing list.
             </p>
             <div className={styles.actions}>
               <Link to="/docs/vision">Vision and boundaries <span aria-hidden="true">→</span></Link>

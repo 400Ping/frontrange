@@ -115,9 +115,9 @@ project's name before it moved to the ASF.
 
 ## Community
 
-- **Mailing list:** [dev@rai.apache.org](https://lists.apache.org/list.html?dev@rai.apache.org)
+- **Mailing list:** [dev@frontrange.apache.org](https://lists.apache.org/list.html?dev@frontrange.apache.org)
   for design discussion, proposals and questions. Subscribe by emailing
-  dev-subscribe@rai.apache.org.
+  dev-subscribe@frontrange.apache.org.
 - **Issues:** [apache/frontrange issues](https://github.com/apache/frontrange/issues)
   for agreed work and bugs.
 - **Contributing:** read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing a

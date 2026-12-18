@@ -34,8 +34,8 @@ export const brand = {
 };
 
 export const lists = {
-  dev: 'dev@rai.apache.org',
-  devArchive: 'https://lists.apache.org/list.html?dev@rai.apache.org',
+  dev: 'dev@frontrange.apache.org',
+  devArchive: 'https://lists.apache.org/list.html?dev@frontrange.apache.org',
 };
 
 // Links every ASF project site must carry (checked by whimsy.apache.org/site).

@@ -1,6 +1,6 @@
 github:
   description: "Front Range"
-  homepage: https://rai.apache.org/
+  homepage: https://frontrange.apache.org/
   del_branch_on_merge: true
   features:
     issues: true
@@ -29,6 +29,6 @@ github:
   # gh-pages). Leave Pages unset until that's settled with Infra.
 
 notifications:
-  commits:      commits@rai.apache.org
-  issues:       dev@rai.apache.org
-  pullrequests: dev@rai.apache.org
+  commits:      commits@frontrange.apache.org
+  issues:       dev@frontrange.apache.org
+  pullrequests: dev@frontrange.apache.org
