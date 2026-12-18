@@ -53,7 +53,7 @@ jobs:
             python -m pip install '.[test,provenance]'
           fi
       - name: Run extended suite
-        run: python -m pytest -m 'unit or acceptance or extended' --require-feature-deps --strict-markers --junitxml=test-results/pytest.xml
+        run: python -m pytest tests -m 'unit or acceptance or extended' --require-feature-deps --strict-markers --junitxml=test-results/pytest.xml
         env:
           HF_HUB_OFFLINE: '1'
           TRANSFORMERS_OFFLINE: '1'

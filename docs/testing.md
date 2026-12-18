@@ -25,7 +25,7 @@ Run the suite locally from a checkout with Python 3.11 or newer:
 
 ```bash
 python -m pip install '.[test,provenance]'
-python -m pytest -m 'unit or acceptance' --require-feature-deps
+python -m pytest tests -m 'unit or acceptance' --require-feature-deps
 ```
 
 The `unit` group covers pure configuration, data, provenance, model construction and aggregation. The `acceptance` group runs both Llama and GPT-2 lifecycle/export checks and the local tiny-Llama federation workflow. `extended` is reserved for scheduled extra seeds and dependency compatibility runs. Every subprocess helper has a timeout and captures stdout/stderr; failed runs retain those logs in the pytest failure.
