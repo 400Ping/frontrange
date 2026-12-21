@@ -52,7 +52,7 @@ export const asfLinks = [
 export const legalNotice =
   `Copyright © ${new Date().getFullYear()} The Apache Software Foundation, ` +
   'licensed under the Apache License, Version 2.0. ' +
-  `${brand.fullName}, Apache, and the Apache feather logo are trademarks of ` +
+  `${brand.fullName}, Apache, and the Apache logo are trademarks of ` +
   'The Apache Software Foundation. All other marks mentioned may be trademarks ' +
   'or registered trademarks of their respective owners.';
 
